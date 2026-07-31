@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="BigDataCorp.Desafio/BigDataCorp.DesafioBatch.csproj" />
+    <Project Path="BigDataCorp.DesafioBatch/BigDataCorp.DesafioBatch.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="BigDataCorp.DesafioBatch.Tests/BigDataCorp.DesafioBatch.Tests.csproj" />

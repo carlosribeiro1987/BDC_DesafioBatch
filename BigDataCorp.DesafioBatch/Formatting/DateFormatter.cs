@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace BigDataCorp.DesafioBatch.Utils {
+namespace BigDataCorp.DesafioBatch.Formatting {
     public static class DateFormatter {
         public static string Format(string? value) {
             if(string.IsNullOrWhiteSpace(value)) {

@@ -1,5 +1,5 @@
-﻿using BigDataCorp.DesafioBatch.Models;
-using BigDataCorp.DesafioBatch.Utils;
+﻿using BigDataCorp.DesafioBatch.Formatting;
+using BigDataCorp.DesafioBatch.Models;
 using CsvHelper;
 using System.Globalization;
 using System.Text;

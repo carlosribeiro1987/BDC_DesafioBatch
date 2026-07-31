@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "BigDataCorp.DesafioBatch": {
+      "commandName": "Project",
+      "commandLineArgs": "sample_clubes.jsonl"
+    }
+  }
+}

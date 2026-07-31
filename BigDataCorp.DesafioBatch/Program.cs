@@ -4,6 +4,7 @@ using BigDataCorp.DesafioBatch.Writers;
 
 namespace BigDataCorp.DesafioBatch {
     internal class Program {
+        private const int FlushInterval = 100_000;
         static void Main(string[] args) {
             if(args.Length != 1) {
                 Console.WriteLine("Uso: ./CsvBatch <arquivo.jsonl>");
@@ -18,29 +19,31 @@ namespace BigDataCorp.DesafioBatch {
 
             var reader = new JsonLineReader();
             var filter = new ClubExportFilter();
-            int clubCount;
+            long clubCount;
             using(var clubWriter = new ClubCsvWriter("clubs.csv"))
             using(var playerWriter = new PlayerCsvWriter("players.csv")) {
-                Console.WriteLine($"Iniciando leitura do JSON [{jsonPath}]...");
-                int flushCount = 0;
+                Console.WriteLine($"Iniciando leitura do JSON [{jsonPath}]...\n");
+                int recordsSinceFlush = 0;
                 clubCount = 0;
-                foreach(var club in reader.Read(jsonPath)) {
-                    if(flushCount >= 100000) {
-                        clubWriter.Flush();
-                        playerWriter.Flush();
-                        Console.WriteLine($"FLUSH. {clubCount:N0} clubes processados.");
-                        flushCount = 0;
-                    }
+                foreach(var club in reader.Read(jsonPath)) {                    
                     if(!filter.ShouldExport(club)) {
                         continue;
                     }
                     clubWriter.Write(club);
                     playerWriter.Write(club);
-                    flushCount++;
                     clubCount++;
+                    recordsSinceFlush++;
+                    if(recordsSinceFlush >= FlushInterval) {
+                        clubWriter.Flush();
+                        playerWriter.Flush();
+                        Console.WriteLine($"{clubCount:N0} clubes exportados.");
+                        recordsSinceFlush = 0;
+                    }
                 }
+                clubWriter.Flush();
+                playerWriter.Flush();
             }
-            Console.WriteLine($"\nFINALIZADO! {clubCount:N0} clubes processados.\n\nPressione ENTER para sair.");
+            Console.WriteLine($"\nFINALIZADO! {clubCount:N0} clubes exportados.\n\nPressione ENTER para sair.");
             Console.ReadLine();
         }
     }

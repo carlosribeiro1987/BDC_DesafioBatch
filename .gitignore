@@ -1,0 +1,28 @@
+# Visual Studio
+.vs/
+
+# Build
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test results
+TestResults/
+
+# VS Code
+.vscode/
+
+# Rider
+.idea/
+
+# Generated files
+*.csv
+
+# Large test files
+sample_clubes_5m.jsonl
+sample_clubes*.jsonl
